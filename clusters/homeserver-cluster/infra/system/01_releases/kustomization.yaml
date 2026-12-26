@@ -2,7 +2,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
- - cert-manager-helm-release.yaml
- - external-secrets-helm-release.yaml
- - eso-vault-auth-sa.yaml
- - vpn-guardrail.yaml
+ - 00_cert-manager-helm-release.yaml
+ - 01_external-secrets-helm-release.yaml
+ - 02_vpn-guardrail.yaml
