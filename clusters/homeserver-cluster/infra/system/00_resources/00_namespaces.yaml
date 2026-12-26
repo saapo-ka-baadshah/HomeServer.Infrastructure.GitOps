@@ -33,3 +33,13 @@ metadata:
   labels:
     shared-gateway-access: "true"
     application-service: "true"
+    
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tailscale
+  labels:
+    shared-gateway-access: "true"
+    application-service: "true"
+  

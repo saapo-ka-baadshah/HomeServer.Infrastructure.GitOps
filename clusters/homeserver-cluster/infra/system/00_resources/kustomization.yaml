@@ -5,3 +5,4 @@ resources:
 - 00_namespaces.yaml
 - 01_gateway.yaml
 - 02_loadbalancer.yaml
+- 03_vpn_guardrail.yaml
