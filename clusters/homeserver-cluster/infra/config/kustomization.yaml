@@ -6,6 +6,6 @@ kind: Kustomization
 resources:
   - 00_storage
   - 01_ssl
-patches:
-  - path: 00p_vault-storage-patch.yaml
+# patches:
+#   - path: 00p_vault-storage-patch.yaml
 #   - path: 01p_freeipa-storage-patch.yaml
