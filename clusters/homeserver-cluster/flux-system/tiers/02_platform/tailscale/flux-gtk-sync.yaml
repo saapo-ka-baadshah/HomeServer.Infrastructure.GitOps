@@ -1,0 +1,54 @@
+---
+# Flux customization for Tailscale platform pre-configuration.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: platform-tailscale-preconfig
+  namespace: flux-system
+spec:
+  interval: 30m0s
+  path: ./clusters/homeserver-cluster/platform/tailscale/00_pre-config
+  prune: true
+  retryInterval: 2m0s
+  dependsOn:
+    - name: infrastructure-config
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  timeout: 3m0s
+  wait: true
+
+---
+# Flux customization for Tailscale platform deployment.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: platform-tailscale-deploy
+  namespace: flux-system
+spec:
+  interval: 30m0s
+  path: ./clusters/homeserver-cluster/platform/tailscale/01_deploy
+  prune: true
+  dependsOn:
+    - name: platform-tailscale-preconfig
+    - name: platform-vault-postconfig
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+
+---
+# Flux customization for Tailscale platform post-configuration.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: platform-tailscale-postconfig
+  namespace: flux-system
+spec:
+  interval: 30m0s
+  path: ./clusters/homeserver-cluster/platform/tailscale/02_post-config
+  prune: true
+  dependsOn:
+    - name: platform-tailscale-deploy
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
