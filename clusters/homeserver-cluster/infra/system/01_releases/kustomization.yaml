@@ -5,3 +5,4 @@ resources:
  - 00_cert-manager-helm-release.yaml
  - 01_external-secrets-helm-release.yaml
  - 02_vpn-guardrail.yaml
+ - 03_external-secret-store.yaml
