@@ -5,3 +5,4 @@ kind: Kustomization
 resources:
 - 00_sources.yaml
 - 01_infra.yaml
+- 02_platform

@@ -1,0 +1,6 @@
+# Flux platform customization for Vault platform.
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- flux-gtk-sync.yaml

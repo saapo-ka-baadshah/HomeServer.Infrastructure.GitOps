@@ -1,0 +1,6 @@
+# Post-configurations for Vault platform
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+patches:
+  - path: 00p_vault-storage-patch.yaml
