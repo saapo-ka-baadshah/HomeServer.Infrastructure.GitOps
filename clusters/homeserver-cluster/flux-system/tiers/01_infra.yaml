@@ -10,6 +10,8 @@ spec:
   path: ./infrastructure/overlays/homeserver-cluster
   prune: true
   retryInterval: 2m0s
+  dependsOn:
+    - name: flux-system-sources
   sourceRef:
     kind: GitRepository
     name: flux-system

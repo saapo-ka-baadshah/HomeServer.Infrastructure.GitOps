@@ -1,0 +1,7 @@
+# Adds all the independent tiers for the flux automated gitops deployment.
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- 00_sources.yaml
+- 01_infra.yaml
