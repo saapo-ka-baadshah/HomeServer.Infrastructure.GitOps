@@ -7,7 +7,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 30m0s
-  path: ./infrastructure/overlays/homeserver-cluster
+  path: ./clusters/homeserver-cluster/infra/system
   prune: true
   retryInterval: 2m0s
   dependsOn:

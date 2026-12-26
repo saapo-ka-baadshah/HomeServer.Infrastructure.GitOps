@@ -1,0 +1,7 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- 00_namespaces.yaml
+- 01_gateway.yaml
+- 02_loadbalancer.yaml
