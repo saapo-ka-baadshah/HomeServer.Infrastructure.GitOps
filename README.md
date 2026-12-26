@@ -2,7 +2,7 @@
 
 GitOps repository for managing HomeServer Kubernetes infrastructure using **Flux v2.9.5**. Git is the single source of truth for cluster state; Flux controllers continuously reconcile the actual cluster state against the desired state declared in this repository. Two independent clusters are configured: `clusters/kind` (development) and `clusters/homeserver-cluster` (production), each with its own Flux instance and reconciliation loop.
 
-**Current state:** Only the Flux bootstrap layer is deployed — no application workloads exist yet.
+**Current state:** The production cluster reconciles Vault, External Secrets Operator, and an internal Keycloak instance backed by CloudNativePG. The `kind` cluster remains a Flux bootstrap environment.
 
 ---
 
@@ -14,15 +14,20 @@ GitOps repository for managing HomeServer Kubernetes infrastructure using **Flux
 │   ├── kind/                          # Development cluster (Kubernetes in Docker)
 │   │   └── flux-system/               # Flux bootstrap: gotk-components.yaml, gotk-sync.yaml, kustomization.yaml
 │   └── homeserver-cluster/            # Production cluster
-│       └── flux-system/               # Flux bootstrap (identical components, cluster-specific sync path)
+│       ├── flux-system/               # Flux bootstrap and platform reconciliation
+│       └── platform/
+│           ├── keycloak/              # Keycloak Operator, CNPG database, Vault-backed admin credentials
+│           └── vault/                 # HashiCorp Vault
 ├── docs/
 │   ├── arc42/                         # 12-section arc42 architecture documentation
 │   └── plans/
 │       └── PLAN.md                    # Content plan used to author the arc42 docs
 ├── specs/
 │   └── REQUIREMENTS.md                # Requirements baseline (REQ/NFR/CON/GAP IDs)
-└── infrastructure/                    # Empty scaffolding (placeholder for future workloads)
+└── infrastructure/                    # Shared and application-level manifests
 ```
+
+Keycloak is installed by the upstream Keycloak Operator, not a Keycloak Helm release. It starts with only Keycloak's built-in `master` realm; no realm-import resources are configured. The initial admin user and password are read from the Vault KV v2 entry `kv/homelab/apps/keycloak`, properties `KEYCLOAK_ADMIN_USER` and `KEYCLOAK_ADMIN_PASSWORD`. Keycloak is exposed over TLS passthrough at `https://keycloak.hcga.cluster` using a self-signed certificate; clients must trust that certificate.
 
 ---
 
@@ -80,7 +85,7 @@ This repository is a **GitOps control repo** — it is not an application you ru
 
 ### Persistent Storage
 
-The production `homeserver-cluster` installs Rancher's local-path provisioner and a `local-path` StorageClass for Vault. This dynamically provisions node-local storage under `/opt/local-path-provisioner`; volumes are not replicated or migrated if a node fails. The provisioner does not enforce PVC size limits, so monitor node disk usage and back up Vault data separately. The `kind` development cluster does not install this provisioner.
+The production `homeserver-cluster` installs Rancher's local-path provisioner and a `local-path` StorageClass for Vault and the Keycloak database. This dynamically provisions node-local storage under `/opt/local-path-provisioner`; volumes are not replicated or migrated if a node fails. The provisioner does not enforce PVC size limits, so monitor node disk usage and back up persistent data separately. The `kind` development cluster does not install this provisioner.
 
 ---
 

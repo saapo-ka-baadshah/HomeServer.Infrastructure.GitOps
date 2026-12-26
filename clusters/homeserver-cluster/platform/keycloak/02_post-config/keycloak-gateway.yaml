@@ -1,0 +1,21 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: keycloak-gateway
+  namespace: iam
+spec:
+  gatewayClassName: cilium
+  listeners:
+    - name: keycloak-tls
+      protocol: TLS
+      port: 443
+      hostname: keycloak.hcga.cluster
+      tls:
+        mode: Passthrough
+      allowedRoutes:
+        kinds:
+          - kind: TLSRoute
+            group: gateway.networking.k8s.io
+        namespaces:
+          from: Same

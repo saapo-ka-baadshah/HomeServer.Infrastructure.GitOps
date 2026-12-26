@@ -1,0 +1,27 @@
+---
+apiVersion: k8s.keycloak.org/v2beta1
+kind: Keycloak
+metadata:
+  name: keycloak
+  namespace: iam
+spec:
+  instances: 1
+  db:
+    vendor: postgres
+    host: keycloak-db-rw
+    database: keycloak
+    usernameSecret:
+      name: keycloak-db-app
+      key: username
+    passwordSecret:
+      name: keycloak-db-app
+      key: password
+  bootstrapAdmin:
+    user:
+      secret: keycloak-credentials-secret
+  http:
+    tlsSecret: keycloak-tls-secret
+  hostname:
+    hostname: https://keycloak.hcga.cluster
+  ingress:
+    enabled: false

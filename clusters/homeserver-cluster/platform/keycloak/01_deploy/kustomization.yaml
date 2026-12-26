@@ -1,0 +1,8 @@
+# Deploy for Keycloak platform
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: iam
+resources:
+  - github.com/keycloak/keycloak-k8s-resources/kubernetes?ref=26.8.4
+  - cloudnative-pg-helm-release.yaml
