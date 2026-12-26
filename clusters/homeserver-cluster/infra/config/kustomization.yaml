@@ -3,10 +3,9 @@
 # NOTE: This should be dependent on the primary infrastructure CRDs.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-# resources:
-#   - ../../apps
-#   - storage
-#   - ssl
-# patches:
-#   - path: vault-storage-patch.yaml
-#   - path: freeipa-storage-patch.yaml
+resources:
+  - 00_storage
+  - 01_ssl
+patches:
+  - path: 00p_vault-storage-patch.yaml
+#   - path: 01p_freeipa-storage-patch.yaml

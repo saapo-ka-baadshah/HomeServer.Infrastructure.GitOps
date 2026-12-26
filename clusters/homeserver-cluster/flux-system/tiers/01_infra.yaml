@@ -27,7 +27,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 30m0s
-  path: ./infrastructure/overlays/homeserver-cluster-config
+  path: ./clusters/homeserver-cluster/infra/config
   prune: true
   dependsOn:
     - name: infrastructure-system
