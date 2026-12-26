@@ -22,6 +22,9 @@ spec:
   http:
     tlsSecret: keycloak-tls-secret
   hostname:
-    hostname: https://keycloak.hcga.cluster
+    strict: false
+  additionalOptions:
+    - name: proxy-headers
+      value: xforwarded
   ingress:
     enabled: false
