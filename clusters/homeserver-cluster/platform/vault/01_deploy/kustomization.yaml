@@ -5,3 +5,5 @@ resources:
   - 00_vault-gateway.yaml
   - 01_vault-tls-route.yaml
   - 02_hashicorp-vault-helm-release.yaml
+patches:
+  - path: patches/00p_vault-storage-patch.yaml
