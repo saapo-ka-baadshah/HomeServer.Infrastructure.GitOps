@@ -1,11 +1,11 @@
 ---
-# Tailscale Helm Repository
-# seeref: https://tailscale.com/docs/kubernetes-operator/install-operator
+# Tailscale Helm repository
+# See ref: https://tailscale.com/docs/kubernetes-operator/install-operator
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
-  name: tailscale
+  name: tailscale-helm-repo
   namespace: flux-system
 spec:
-  interval: 24h
+  interval: 2h0m0s
   url: https://pkgs.tailscale.com/helmcharts

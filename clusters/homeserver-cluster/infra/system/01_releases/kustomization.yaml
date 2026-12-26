@@ -5,3 +5,4 @@ resources:
  - cert-manager-helm-release.yaml
  - external-secrets-helm-release.yaml
  - eso-vault-auth-sa.yaml
+ - vpn-guardrail.yaml
