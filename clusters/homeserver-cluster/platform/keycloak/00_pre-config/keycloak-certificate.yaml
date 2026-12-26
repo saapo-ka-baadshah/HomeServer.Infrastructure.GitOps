@@ -6,6 +6,7 @@ metadata:
   namespace: iam
 spec:
   secretName: keycloak-tls-secret
+  commonName: keycloak.hcga.cluster
   dnsNames:
     - keycloak.hcga.cluster
   privateKey:
