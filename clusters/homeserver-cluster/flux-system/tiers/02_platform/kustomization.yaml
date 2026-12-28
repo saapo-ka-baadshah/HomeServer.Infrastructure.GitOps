@@ -5,4 +5,6 @@ resources:
 - vault
 - iam
 - tailscale
-- ollama
+# WARNING: ollama is disabled, as it crashes the whole cluster when enabled.
+#           It is recommended to enable it only after the cluster is fully up and capable enough.
+# - ollama
