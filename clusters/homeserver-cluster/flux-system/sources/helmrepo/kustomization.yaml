@@ -9,3 +9,4 @@ resources:
 - helmrepo-external-secrets.yaml
 - helmrepo-jetstack.yaml
 - helmrepo-cloudnative-pg.yaml
+- helmrepo-ollama.yaml

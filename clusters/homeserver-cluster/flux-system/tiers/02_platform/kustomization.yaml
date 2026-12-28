@@ -5,3 +5,4 @@ resources:
 - vault
 - iam
 - tailscale
+- ollama
